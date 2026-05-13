@@ -1,0 +1,536 @@
+=== SLIDE 1 ===
+数据结构与算法分析-2
+3/8/2026
+1
+人工智能与自动化学院            韩守东
+shoudonghan@hust.edu.cn      13720301586
+=== SLIDE 2 ===
+上节课回顾
+数据结构有四种类型：散列结构、线性结构、树形结构、图状结构。
+数据结构的两视图：逻辑结构和物理结构
+抽象数据类型：包含定义、表示和实现三个部分
+算法分析：渐进时间复杂度和空间复杂度两方面分析算法的效率
+3/8/2026
+2
+=== SLIDE 3 ===
+线性结构
+3
+线性结构特点：在数据元素的非空有限集中
+存在唯一的一个被称作“第一个”的数据元素
+存在唯一的一个被称作“最后一个”的数据元素
+除第一个外，集合中的每个数据元素均只有一个前驱
+除最后一个外，集合中的每个数据元素均只有一个后继
+3/8/2026
+线性结构的种类
+生活中的例子：
+
+
+
+
+线性表、栈、队列、串、数组
+=== SLIDE 4 ===
+2.线性表
+2.1 线性表的类型定义
+2.2 线性表的顺序表示和实现
+2.3 线性表的链式表示和实现
+2.4 线性表的应用举例
+4
+3/8/2026
+=== SLIDE 5 ===
+2.1 线性表的类型定义
+3/8/2026
+5
+例子
+(a1, a2, a3, ……, an)
+(A, B, C, ……, Z)
+(6, 17,28,50, 92, 188)
+学号 | 姓名 | 性别 | 年龄 | 班级
+0001 | 张三 | 男 | 19 | 自动化13
+0002 | 李四 | 男 | 18 | 自动化13
+0003 | 王岚 | 女 | 19 | 自动化13
+要求：
+元素同构，属于同一数据对象。通常可用Ｃ语言的数据类型描述
+不能出现缺项
+数据项
+记录
+数组
+数组
+结构数组
+可用结构表示
+定义：一个线性表是n个数据元素的有限序列
+=== SLIDE 6 ===
+结点的变体（异质数据）
+union：
+	 typedef union {
+          int val;	              //按data.val引用
+	      char ch;	              //按data.ch引用
+          float dir;	              //按data.dir引用
+          union data *link;    //按data.link引用
+	 }  data;            //整体上是同一类型data
+3/8/2026
+6
+25     ‘s’    3.3  62    76    ‘t’    1.0     ‘6’
+=== SLIDE 7 ===
+线性表的特点
+3/8/2026
+7
+元素个数n — 称为表的长度，当n=0称为空表
+当1<i<n时
+ai的直接前驱是ai-1，a1无直接前驱
+ai的直接后继是ai+1，an无直接后继
+i是元素ai的位序
+线性表是一个相当灵活的数据结构，它的长度因需可长可短。因此对线性表的操作不仅有查询，还有插入和删除。
+=== SLIDE 8 ===
+抽象数据类型线性表的定义
+定义：含有n个元素的线性表是一个数据结构
+Linear_List = (D, R)
+其中，D={ai|ai∈ElemSet, i=1, 2, …, n≥0}  //数据对象
+		 R={<ai-1, ai>|ai-1,ai ∈ D, i=1, 2, …, n}	  //数据关系
+3/8/2026
+8
+ADT 抽象数据类型名 {
+   数据对象：〈数据对象的定义〉
+   数据关系：〈数据关系的定义〉
+   基本操作：〈基本操作的定义〉
+	} ADT 抽象数据类型名
+ADT List {
+   数据对象：D={ai  }
+   数据关系：R={〈 ai-1 , ai 〉}
+   基本操作：             InitList(&L)
+             DestroyList(&L)
+              … …
+	} ADT List
+=== SLIDE 9 ===
+抽象数据类型线性表的基本操作
+3/8/2026
+9
+InitList(&L)  //建立新的空线性表
+DestroyList(&L) //销毁线性表
+ClearList(&L)    //将L重置为空表
+ListEmpty(L)    //判断表是否为空
+ListLength(L)   //表中数据元素个数
+GetElem(L, I, &e)   //用e返回L中第i个数据元素的值
+LocateElem(L, e, compare()) //返回位序
+PriorElem(L, cur_e, &pre_e) // 返回cur_e的前驱
+NextElem(L, cur_e, &next_e) // 返回cur_e的后驱
+ListInsert(&L, i, e)   //第i个位置前插入新的数据元素e
+ListDelete(&L, i, &e) //删除L的第i个元素，并用e返回
+ListTraverse(L, visit()) //对每个数据元素调用visit()
+=== SLIDE 10 ===
+线性表的扩展操作
+例:线性表La和Lb表示两个集合，现要求两集合的并，并存放在线性表La中 
+两个线性表均需遍历，应知道其长度以控制遍历过程
+若Lb的元素已存在于La中，则不合并，否则扩展La的元素数且并入La的尾部
+3/8/2026
+10
+void union(List &La, List Lb) {
+   La_len = ListLength(La); Lb_Len = ListLength(Lb);
+   for(i=1; i<=Lb_Len; i++) {
+      GetElem(Lb, i, e);
+      if(!LocateElem(La, e, equal)) ListInsert(La, ++La_len, e);
+   }
+}
+=== SLIDE 11 ===
+线性表的扩展操作
+3/8/2026
+11
+例:线性表La和Lb是按元素序非递减的，合并两个线性表为Lc, 使Lc的元素亦为非递减序
+分析：显然，要求La和Lb的元素是同类数据对象。Lc是否为空表也需考虑。若Lc为空表，仅需考虑La和Lb元素。用两个指示变量分别取La和Lb的元素，比较其大小，依次加入到Lc中。
+     算法：教材P21
+进一步：
+(1) 若Lc不为空？
+    要求Lc的元素与La,Lb的元素属同类数据对象
+(2) La、Lb无序呢？
+    考虑分为两步：
+	(a) MergeList – 合并表，与教材中例的算法含义不一样！
+	(b) SortList – 表排序
+=== SLIDE 12 ===
+小结
+线性表是有限的数据元素集合
+具有唯一的首元素和末元素
+对非首末元素，有唯一的前驱，唯一的后继
+线性表的长度可变，删除和插入操作后即变化长度
+通过定义抽象数据类型的基本操作，任意的表示形式均可基于此的扩展操作，提高程序的复用性和简洁度
+3/8/2026
+12
+=== SLIDE 13 ===
+2.2 线性表的顺序表示和实现
+线性表的顺序表示是指用一组地址连续的存储单元依次存储线性表的数据元素。这种线性表也叫顺序表。
+元素地址计算方法：
+LOC(ai+1)=LOC(ai)+L
+LOC(ai)=LOC(a1)+(i-1)*L
+其中：
+L          	—　一个元素占用的存储单元个数
+LOC(ai)	—　线性表第i个元素的地址
+LOC(a1)是线性表第一个元素a1的存储地址，也叫线性表的起始位置或基地址
+线性表的这种内存存储表示也叫线性表的顺序存储结构，或顺序映像(Sequential Mapping)
+3/8/2026
+13
+=== SLIDE 14 ===
+顺序表的内存映像
+3/8/2026
+14
+特点：
+实现逻辑上相邻—物理地址相邻
+实现随机存取
+内存
+地址 | 存储
+内容 | 元素
+序号 | 数组
+下标
+b | a1 | 1 | 0
+b+l | a2 | 2 | 1
+ | … |  | 
+b+(n-1)*l | an | n | n-1
+ |  |  | 
+ |  |  | Ｎ－１
+#define LIST_INIT_SIZE 100
+#define LISTINCREMENT 10
+typedef struct {
+ElemType 	*elem;
+int 		length;
+int 		listsize;
+} SqList;
+注意：元素用指
+针，是考虑到要
+动态分配内存
+实现：可用C语言的一维数组实现
+=== SLIDE 15 ===
+顺序表基本操作
+3/8/2026
+15
+数据结构
+关于数据元素的定义
+初化始
+插入一个元素
+删除一个元素
+插入/删除算法的复杂性
+查找/定位一个元素
+顺序表的特点
+=== SLIDE 16 ===
+关于数据元素的定义
+3/8/2026
+16
+在前面的例子中
+(A, B, C, ……, Z)
+(6, 17,28,50, 92, 188)
+学号 | 姓名 | 性别 | 年龄 | 班级
+0001 | 张三 | 男 | 19 | 自动化12
+0002 | 李四 | 男 | 18 | 自动化12
+0003 | 王岚 | 女 | 19 | 自动化12
+数组
+数组
+数组
+结构数组
+(a1, a2, a3, ……, an)
+=== SLIDE 17 ===
+顺序表初始化操作
+3/8/2026
+17
+Status InitList_Sq(SqList &L)
+{
+L.Elem = (ElemType*)malloc(LIST_INIT_SIZE*sizeof(ElemType));
+if(!L.elem) exit(OVERFLOW);
+L.Length = 0;
+L.Listsize = LIST_INIT_SIZE;
+return OK;
+}
+=== SLIDE 18 ===
+顺序表插入操作
+3/8/2026
+18
+=== SLIDE 19 ===
+顺序表删除操作
+3/8/2026
+19
+删除第i(1≤i≤n) 个元素时，需前移(n-i)个元素
+平均移动次数 (n-1)/2
+=== SLIDE 20 ===
+顺序表插入删除操作复杂性
+3/8/2026
+20
+=== SLIDE 21 ===
+顺序表查找操作
+给出一个位置i(1≤i≤n), 直接定位
+给出一个元素e
+3/8/2026
+21
+=== SLIDE 22 ===
+顺序存储结构小结
+优点
+逻辑相邻，物理相邻
+可随机存取任一元素
+存储空间使用紧凑
+缺点
+插入、删除操作需要移动大量的元素
+预先分配空间需按最大空间分配，利用不充分
+表容量难以扩充
+3/8/2026
+22
+=== SLIDE 23 ===
+2.3 线性表的链式表示和实现
+3/8/2026
+23
+特点：
+用一组任意的存储单元存储线性表的数据元素
+利用指针实现了用不相邻的存储单元存放逻辑上相邻的元素
+每个数据元素ai，除存储本身信息外，还需存储其直接后继的信息——结点
+数据域：元素本身信息
+指针域：指示直接后继的存储位置(链)
+struct LNode {
+ElemType data;
+struct LNode *next;
+};
+=== SLIDE 24 ===
+线性表的链式表示例
+3/8/2026
+24
+例：线性表
+(ZHAO,QIAN,SUN,
+LI,ZHOU,WU,
+ZHENG,WANG)
+头指针
+=== SLIDE 25 ===
+线性链表
+25
+3/8/2026
+定义: 结点中只含一个指针域的链表叫~，也叫单链表
+实现:
+typedef struct LNode {
+     ElemType data;
+     struct LNode  *next;
+} LNode, *LinkList;
+LNode   *h,*p;
+(*p)表示p所指向的结点
+(*p).datap->data表示p指向结点的数据域
+(*p).nextp->next表示p指向结点的指针域
+生成一个LNode型新结点：	p=(LinkList)malloc(sizeof(LNode));
+系统回收p结点：free(p)
+=== SLIDE 26 ===
+头结点
+3/8/2026
+26
+数据结构
+头结点：在单链表第一个结点前附设一个结点叫~
+头结点指针域为空表示线性表为空
+在单链表中，任何两个元素的存储位置之间没有固定的关系。然而，每个元素的存储位置都包含在其直接前驱结点的指针域之中。
+=== SLIDE 27 ===
+单链表中查找与定位元素
+27
+3/8/2026
+查找：查找单链表中是否存在数据为X的结点，若有则返回指向含X的结点指针；否则返回NULL。算法描述如下：
+	LinkList LinkListSearch(LinkList L, ElemType X){
+　　　LinkList p = L->next;
+　　　while(p!=NULL && p->data!=X)
+			　p=p->next;
+　　　return (p);
+}
+算法评价: 
+最好情况首节点即是，最坏情况是未找到，成功查找的平均比较次数为(n+1)/2.  
+时间复杂性 T(n) = O(n)
+=== SLIDE 28 ===
+单链表中查找与定位元素
+28
+3/8/2026
+定位单链表第i个结点，若i在范围内则通过参数引用返回该节点的数据；否则返回ERROR。算法描述如下
+   Status GetElem_L(LinkList L, int i, ElemType &e){
+		p = L->next; j = 1;
+		while (p && j<i) {
+			p = p->next; ++j;
+		}
+		if (!p || j>i) return ERROR;
+		e = p->data;
+		return OK;
+	} // GetElem_L
+  算法评价: 
+	时间复杂性 T(n) = O(n)
+=== SLIDE 29 ===
+单链表中插入结点
+29
+3/8/2026
+在第i个位置之前插入元素e:
+Status ListInsert_L(LinkList &L, int i, ElemType e) {
+	p = L; j = 0;	
+	while(p && j<i-1) {p = p->next; ++j;}
+	if(!p || j>i-1) return ERROR;
+	s = (LinkList)malloc(sizeof(LNode));
+	s->data = e; s->next = p->next;p->next = s;
+	return OK;
+}
+=== SLIDE 30 ===
+单链表中删除结点
+3/8/2026
+30
+删除：单链表中删除b，设p指向a 。算法描述如下：
+Status ListDelete_L(LinkList &L, int i, ElemType &e) {
+	p = L; j = 0;
+	while(p->next && j<i-1) { p = p->next; ++j; }
+	if(!(p->next) || j>i-1) return ERROR;
+	q = p->next; p->next = q->next; e = q->data; 
+　free(q);
+	return OK;
+}
+p->next=p->next->next;
+=== SLIDE 31 ===
+单链表的动态建立
+3/8/2026
+31
+动态建立单链表算法：从表尾到表头逆向建立单链表
+void CreateList_L(LinkList &L, int n) {
+	L = (LinkList)malloc(sizeof(LNode));	
+	L->next = NULL;
+	for(i=n; i>0; --i) {
+		p = (LinkList)malloc(sizeof(LNode));
+	 	scanf(&p->data);
+		p->next = L->next; L->next = p;
+	}
+}                           算法评价: T(n) = O(n)
+dn
+^
+dn
+^
+头结点L
+dn-1
+…
+d1
+dn-1
+dn
+^
+=== SLIDE 32 ===
+链表的合并/连接
+把两个链表La和Lb合并
+问题1：若简单的合并两个链表，只需将第一个链表未尾元素的空指针改变指向第二个链表的头元素即可。
+问题2：若要合并两个有序表La ， Lb ？
+算法见教材p31  MergeList_L
+使用Pa,Pb,Pc三个指针
+以Pa,Pb是否均非空，控制循环
+
+
+
+
+特点：时间复杂性同一般顺序表，但空间需求减少。
+3/8/2026
+32
+=== SLIDE 33 ===
+单链表小结
+它是一种动态结构，整个可用存储空间为多个链表共用
+每个链表占用的空间不需预先分配，应需即时生成
+建立线性表的链式存储结构的过程就是一个动态生成链表的过程。即从“空表”的初始状态起，依次建立各元素的结点，并逐个插入到链表中。
+指针占用额外存储空间
+不能随机存取，查找速度慢?
+3/8/2026
+33
+=== SLIDE 34 ===
+静态链表
+在一些无指针类型的高级语言中使用
+通常使用如下结构的数组
+typedef struct {
+ElemType	Data;
+int			cur;
+} SLinkList[MAXSIZE];
+称作静态链表
+与顺序表用数组存储相比，
+	在插入或删除时无需移元素
+3/8/2026
+34
+=== SLIDE 35 ===
+循环链表(circular linked list)
+循环链表是表中最后一个结点的指针指向头结点，使链表构成环状
+特点：从表中任一结点出发均可找到表中其他结点，提高查找效率
+操作与单链表基本一致,循环条件不同
+单链表p或p->next是否为空
+循环链表p或p->next是否指向头结点
+=== SLIDE 36 ===
+双向链表(bi-linked list)
+3/8/2026
+36
+单链表具有单向性的缺点, 只能找后继，不能找前驱。为查找一个结点总得从头结点处开始。
+双向链表在结点中增加一个指向前驱的指针：
+typedef struct DuLNode {
+     ElemType data;
+     struct DuLNode *prior,*next;
+}DuLNode, *DuLinkList;
+=== SLIDE 37 ===
+双向链表特征
+3/8/2026
+37
+其前驱的后继就是它自己
+
+
+
+
+双向链表的操作：
+插入
+删除
+=== SLIDE 38 ===
+双向链表的删除操作
+3/8/2026
+38
+算法描述
+p->prior->next=p->next;
+p->next->prior=p->prior;
+Status ListDelete_DuL(DuLinkList &L, int i, ElemType &e) {
+     if(!(p = GetElemP_DuL(L, i)))
+	return ERROR;	
+     e = p->data;
+     p->prior->next = p->next;
+     p->next->prior = p->prior;
+     free(p);  return OK;
+}
+算法评价：T(n)=O(n)
+=== SLIDE 39 ===
+双向链表的插入操作
+3/8/2026
+39
+算法描述
+Status ListInsert_DuL(DuLinkList &L, int i, ElemType e) {
+   if(!(p = GetElemP_DuL(L, i))) return ERROR;
+   if(!(s = (DuLinkList)malloc(sizeof(DuLNode)))) return ERROR;
+   s->data = e;
+   s->prior = p->prior;   p->prior->next = s;
+   s->next = p;    p->prior = s;
+   return OK;
+}
+算法评价：T(n)=O(n)
+=== SLIDE 40 ===
+2.4 线性表的应用举例
+一元多项式的表示及相加
+3/8/2026
+40
+其存储结构可以用顺序存储结构，也可以用单链表
+=== SLIDE 41 ===
+单链表的结点定义
+3/8/2026
+41
+typedef   struct node
+{   float coef;
+     int exp;
+     struct node  *next;
+}Node;
+=== SLIDE 42 ===
+运算规则
+设p,q分别指向A,B中某一结点，p,q初值是第一结点
+3/8/2026
+42
+=== SLIDE 43 ===
+算法描述
+3/8/2026
+43
+=== SLIDE 44 ===
+算法的实现代码
+3/8/2026
+44
+定义的抽象数据类型
+=== SLIDE 45 ===
+45
+Take-home Message
+3/8/2026
+线性表的定义
+   线性表的顺序表示
+ 顺序映像结构 数据的逻辑结构分为线性结构和非线性结构两种。
+ 顺序表的操作：删除、插入需移动其后的元素。
+ 线性表的链式表示
+单链表、双向链表和循环链表
+优点是节省存储空间，不需要额外移动其它元素
+
+ 多项式的链式表示示例。

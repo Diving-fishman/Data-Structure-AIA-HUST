@@ -1,0 +1,1063 @@
+=== SLIDE 1 ===
+数据结构与算法分析-6
+2/28/2026
+1
+人工智能与自动化学院            韩守东
+shoudonghan@hust.edu.cn      13720301586
+=== SLIDE 2 ===
+上章内容回顾
+数组是特殊的线性结构：无插入和删除操作，通常是顺序存储
+特殊矩阵的存储：对称矩阵、下三角矩阵、三对角矩阵和稀疏矩阵
+稀疏矩阵
+三元组表示
+带行指示向量的单链表表示，十字链表表示
+广义表
+线性表的推广，即其元素可为原子也可为列表
+具有递归特性，表可为其他表共享
+链式存储结构，形成层次化的图
+m元多项式可使用广义表表示
+2
+2/28/2026
+=== SLIDE 3 ===
+6.树
+6.1树的定义
+6.2二叉树
+6.3树的存储结构
+6.4树和二叉树的遍历
+6.5赫夫曼树
+3
+2/28/2026
+=== SLIDE 4 ===
+6.1 树的定义
+4
+定义：树(tree)是n(n>0)个结点的有限集T，其中：
+有且仅有一个特定的结点，称为树的根(root)
+当n>1时，其余结点可分为m(m>0)个互不相交的有限集T1,T2,……Tm，其中每一个集合本身又是一棵树，称为根的子树(subtree)
+
+
+特点：
+树中至少有一个结点——根
+树中各子树是互不相交的集合
+2/28/2026
+=== SLIDE 5 ===
+树的例子
+5
+2/28/2026
+A
+只有根结点的树
+有子树的树
+根
+子树
+子树
+子树
+=== SLIDE 6 ===
+树的形式定义
+6
+2/28/2026
+这是一个递归的定义，即在树的定义中又用到树的概念。这是树的固有特性。
+=== SLIDE 7 ===
+树的基本术语
+2/28/2026
+7
+结点：包含一个数据元素及若干指向其子树的分支
+结点的度：结点拥有的子树数
+叶子结点(Leaf)：度为0的结点，亦称终端结点
+分支结点：度不为0的结点，亦称非终端结点。除根结点之外，分支结点也称为内部结点。
+树的度：树内各结点的度的最大值。
+孩子(child)：结点的子树的根
+双亲(Parent)：该结点为子树根节点的双亲。
+兄弟(sibling)：同一个双亲的孩子之间的互称。
+祖先：是从根到该结点所经分支上的所有结点。
+子孙：以某结点为根的子树中的任一结点
+=== SLIDE 8 ===
+树的基本术语
+8
+2/28/2026
+结点的层次(Level)：从根开始定义起，根为第一层，根的孩子为第二层。若某结点在第i层．则其子树的根就在第i+1 层。其双亲在同一层的非兄弟结点互为堂兄弟。
+树的深度(Depth)：树中结点的最大层次，亦称高度
+有序树：将树中结点的各子树看成从左至右是有次序的(即不能互换)，否则称为无序树。
+森林(Forest)：是m(m>0)棵互不相交的树的集合。对树中每个结点而言，其子树的集合即为森林。由此，也可以森林和树相互递归的定义来描述树。
+=== SLIDE 9 ===
+树的术语例
+2/28/2026
+9
+结点A的度：3
+结点B的度：2
+结点M的度：0
+叶子：K，L，F，G，M，I，J
+结点A的孩子：B，C，D
+结点B的孩子：E，F
+结点I的双亲：D
+结点L的双亲：E
+结点B，C，D为兄弟
+结点K，L为兄弟
+树的度：3
+结点A的层次：1
+结点M的层次：4
+树的深度：4
+结点F，G为堂兄弟
+结点A是结点F，G的祖先
+=== SLIDE 10 ===
+树的基本操作
+2/28/2026
+10
+=== SLIDE 11 ===
+6.2 二叉树
+2/28/2026
+11
+定义：二叉树是n(n0)个结点的有限集，它或为空树(n=0)，或由一个根结点和两棵分别称为左子树和右子树的互不相交的二叉树构成
+特点
+每个结点至多有二棵子树(即不存在度大于2的结点)
+二叉树的子树有左、右之分，且其次序不能任意颠倒
+=== SLIDE 12 ===
+二叉树性质
+2/28/2026
+12
+性质1：在二叉树的第i层上至多有2i-1个结点(i ≥1)
+性质2：深度为k的二叉树至多有2k-1个结点(k1)
+证明：用归纳法证明之
+            i=1时，只有一个根结点，                    是对的 
+            假设对所有j(1j<i)命题成立，即第j层上至多有         个结点
+            那么，第i-1层至多有　　  个结点
+            又二叉树每个结点的度至多为2
+        第i层上最大结点数是第i-1层的2倍，即　                        
+           故命题得证
+=== SLIDE 13 ===
+二叉树性质
+2/28/2026
+13
+性质3：对任何一棵二叉树T，如果其终端结点数为n0，度为2的结点数为n2，则n0=n2+1
+证明：n1为二叉树T中度为1的结点数
+      因为：二叉树中所有结点的度均小于或等于2
+      所以：其结点总数n=n0+n1+n2
+      又二叉树中，除根结点外，其余结点都
+		只有一个分支进入
+      设B为分支总数，则n=B+1
+      又：分支由度为1和度为2的结点射出，
+	 B=n1+2n2
+      于是，n=B+1=n1+2n2+1=n0+n1+n2
+       n0=n2+1
+=== SLIDE 14 ===
+特殊形式的二叉树
+2/28/2026
+14
+满二叉树
+定义：一深度为k且有2k-1个结点的二叉树
+特点：每一层上的结点数都是最大结点数
+完全二叉树
+定义：深度为k，有n个结点的二叉树当且仅当其每一个结点都与深度为k的满二叉树中编号从1至n的结点一一对应时，称完全二叉树
+特点
+叶子结点只可能在层次最大的两层上出现
+对任一结点，若其右分支下子孙的最大层次为l，则其左分支下子孙的最大层次必为l 或l+1
+性质:
+=== SLIDE 15 ===
+完全二叉树性质
+2/28/2026
+15
+性质4：具有n个结点的完全二叉树的深度为 log2n  +1
+性质5：如果对一棵有n个结点的完全二叉树的结点按层序编号，则对任一结点i(1in)，有：
+
+  (1)如果i=1，则结点i是二叉树的根，无双亲；如果i>1，则其双亲是i/2
+  (2)  如果2i>n，则结点i无左孩子；如果2in，则其左孩子是2i
+  (3)  如果2i+1>n，则结点i无右孩子；如果2i+1n，则其右孩子是2i+1
+=== SLIDE 16 ===
+2/28/2026
+16
+完全二叉树例
+=== SLIDE 17 ===
+二叉树的存储结构
+2/28/2026
+17
+顺序存储结构
+实现：按满二叉树的结点层次编号，依次存放二叉树中的数据元素
+特点：
+结点间关系蕴含在其存储位置中
+浪费空间，适于存满二叉树和完全二叉树
+=== SLIDE 18 ===
+二叉树的链式存储结构
+2/28/2026
+18
+二叉链表
+在n个结点的二叉链表中，有n+1个空指针域
+typedef  struct BiTNode {  
+TElemType   data;
+Struct BiTNode *lchild, *rchild;
+} BiTNode, *BiTree;
+B
+=== SLIDE 19 ===
+二叉树的链式存储结构
+2/28/2026
+19
+三叉链表
+typedef  struct TrTNode {
+   TElemType	data;
+   Struct TrTNode*lchild, *rchild, *parent;
+} TrTNode, *TrTree;
+=== SLIDE 20 ===
+二叉树的遍历
+深度优先算法
+先序遍历：先访问根结点,然后分别先序遍历左子树、右子树
+中序遍历：先中序遍历左子树，然后访问根结点，最后中序遍历右子树
+后序遍历：先后序遍历左、右子树，然后访问根结点
+广度优先算法
+按层次遍历：从上到下、从左到右访问各结点
+2/28/2026
+20
+LDR、LRD、DLR
+RDL、RLD、DRL
+=== SLIDE 21 ===
+遍历示意
+2/28/2026
+21
+先序遍历：
+中序遍历：
+后序遍历：
+层次遍历：
+-
++
+a
+*
+b
+-
+c
+d
+/
+e
+f
+-
++
+a
+*
+b
+-
+c
+d
+/
+e
+f
+-
++
+a
+*
+b
+-
+c
+d
+/
+e
+f
+-
++
+a
+*
+b
+-
+c
+d
+/
+e
+f
+=== SLIDE 22 ===
+2/28/2026
+22
+树的遍历算法
+void preorder(TreeNode *bt)
+{ 
+	if(bt!=NULL){
+		printf("%d\t",bt->data);
+		preorder(bt->lchild);
+		preorder(bt->rchild);
+   }
+}
+void postorder(TreeNode *bt)
+{
+	if(bt!=NULL){
+		postorder(bt->lchild);
+		postorder(bt->rchild);
+		printf("%d\t",bt->data);
+   }
+}
+void inorder(TreeNode *bt)
+{
+	if(bt!=NULL) {
+		inorder(bt->lchild);
+		printf("%d\t",bt->data);
+		inorder(bt->rchild);
+   }
+}
+=== SLIDE 23 ===
+2/28/2026
+23
+先序遍历:
+D           L            R
+先序遍历序列：A  B  D  C
+=== SLIDE 24 ===
+中序遍历
+2/28/2026
+24
+L           D            R
+中序遍历序列：B  D  A  C
+=== SLIDE 25 ===
+后序遍历
+2/28/2026
+25
+L                  R              D
+后序遍历序列： D   B  C  A
+=== SLIDE 26 ===
+先序：
+2/28/2026
+26
+void preorder(BiTree *bt)
+{  if(bt!=NULL)
+   {  printf("%d\t",bt->data);
+      preorder(bt->lchild);
+      preorder(bt->rchild);
+   }
+}
+返回
+返回
+返回
+返回
+A
+C
+B
+D
+返回
+先序序列：A  B   D  C
+=== SLIDE 27 ===
+中序遍历非递归算法
+2/28/2026
+27
+=== SLIDE 28 ===
+2/28/2026
+28
+=== SLIDE 29 ===
+2/28/2026
+29
+=== SLIDE 30 ===
+2/28/2026
+30
+=== SLIDE 31 ===
+算法6.2：非递归中序遍历实现
+2/28/2026
+31
+Status InorderTraverse1(BiTree T, Status(* Visit(TElemType e)) {
+  //采用二叉链表存储结构，Visit是对数据元素操作的应用函数
+ //中序遍历二叉树T的非递归算法，对每个数据元素调用函数Visit
+    InitStack(S); Push(S,T);    //根指针进栈
+    while(!StackEmpty(S)){
+       while((GetTop(S,p)&&p) Push(S,p->lchild);//向左走到尽头
+       Pop(S,p);                                                        //空指针退栈
+       if(!StackEmpty(S)){                                      //访问结点，向右一步
+             Pop(S,p); if(!Visit(p->data)) return ERROR;
+             Push(S,p->rchild);
+       } //if
+   }//while
+  return OK;
+}
+=== SLIDE 32 ===
+算法6.3：非递归中序遍历实现
+2/28/2026
+32
+Status InorderTraverse2(BiTree T, Status(* Visit(TElemType e)) {
+  //采用二叉链表存储结构，Visit是对数据元素操作的应用函数
+ //中序遍历二叉树T的非递归算法，对每个数据元素调用函数Visit
+    InitStack(S); p=T; 
+    while(p||!StackEmpty(S)){
+       if(p) {Push(S,p) ; p=p->lchild;    //根指针进栈，遍历左子树
+       else {                                           //根指针退栈，访问根结点，遍历右子树
+             Pop(S,p); if(!Visit(p->data)) return ERROR;
+             p=p->rchild;
+       } //else
+   }//while
+  return OK;
+}
+若向左走到尽头或遍历右子树时，堆栈不压入无用的空指针，如何改写算法？
+=== SLIDE 33 ===
+小结
+树的基本定义及相关术语
+二叉树的相关性质
+二叉树的存储结构
+二叉树的遍历：先序、中序和后序
+二叉树的非递归中序遍历实现需要建立栈
+2/28/2026
+33
+=== SLIDE 34 ===
+线索二叉树
+定义
+前驱与后继：在二叉树的先序、中序或后序遍历序列中两个相邻的结点互称为~
+线索：指向前驱或后继结点的指针称为~
+线索二叉树：加上线索的二叉链表表示的二叉树叫~
+线索化：对二叉树按某种遍历次序使其变为线索二叉树的过程叫~
+2/28/2026
+34
+=== SLIDE 35 ===
+线索二叉树
+实现
+在有n个结点的二叉链表中必定有n+1个空链域
+在线索二叉树的结点中增加两个标志域
+lt  :若 lt =0, lc 域指向左孩子；若 lt=1, lc域指向其前驱
+rt  :若 rt =0, rc 域指向右孩子；若 rt=1, rc域指向其后继
+2/28/2026
+35
+=== SLIDE 36 ===
+实现
+2/28/2026
+36
+Typedef enum PointerTag { Link, Thread};
+typedef  struct BiThrNode {   
+     TElemType data;
+     PointerTag LTag, RTag;
+     struct BiThrNode *lchild, *rchild;
+} BiThrNode, *BiThrTree;
+0
+0
+0
+0
+1
+1
+1
+1
+^
+1
+1
+=== SLIDE 37 ===
+实现
+2/28/2026
+37
+Typedef enum PointerTag { Link, Thread};
+typedef  struct BiThrNode {   
+     TElemType data;
+     PointerTag LTag, RTag;
+     struct BiThrNode *lchild, *rchild;
+} BiThrNode, *BiThrTree;
+0
+0
+0
+0
+1
+1
+1
+1
+^
+1
+1
+^
+=== SLIDE 38 ===
+实现
+2/28/2026
+38
+Typedef enum PointerTag { Link, Thread};
+typedef  struct BiThrNode {   
+     TElemType data;
+     PointerTag LTag, RTag;
+     struct BiThrNode *lchild, *rchild;
+} BiThrNode, *BiThrTree;
+0
+0
+0
+0
+1
+1
+1
+1
+1
+1
+^
+=== SLIDE 39 ===
+实现
+2/28/2026
+39
+头结点：
+  lt=0, lc指向根结点
+  rt=1, rc指向遍历序列中最后一个结点
+
+  遍历序列中第一个结点的lc域和最后
+  一个结点的rc域都指向头结点
+=== SLIDE 40 ===
+按中序线索化二叉树-算法
+2/28/2026
+40
+=== SLIDE 41 ===
+按中序线索化二叉树-算法
+2/28/2026
+41
+=== SLIDE 42 ===
+按中序线索化二叉树-算法
+2/28/2026
+42
+=== SLIDE 43 ===
+按中序线索化二叉树-算法
+2/28/2026
+43
+输出:B
+1
+i
+=== SLIDE 44 ===
+按中序线索化二叉树-算法
+2/28/2026
+44
+输出:B
+i
+P->C
+=== SLIDE 45 ===
+按中序线索化二叉树-算法
+2/28/2026
+45
+i
+P->C
+输出:B
+=== SLIDE 46 ===
+按中序线索化二叉树-算法
+2/28/2026
+46
+i
+输出: B  C
+1
+=== SLIDE 47 ===
+按中序线索化二叉树-算法
+2/28/2026
+47
+i
+输出: B  C
+=== SLIDE 48 ===
+按中序线索化二叉树-算法
+2/28/2026
+48
+输出: B  C  A
+1
+i
+=== SLIDE 49 ===
+按中序线索化二叉树-算法
+2/28/2026
+49
+P->D
+i
+输出: B  C  A
+=== SLIDE 50 ===
+按中序线索化二叉树-算法
+2/28/2026
+50
+i
+P->D
+P->E
+输出: B  C  A
+=== SLIDE 51 ===
+按中序线索化二叉树-算法
+51
+i
+P->D
+P->E
+输出: B  C  A
+=== SLIDE 52 ===
+按中序线索化二叉树-算法
+52
+i
+P->D
+输出: B  C  A  E
+1
+=== SLIDE 53 ===
+按中序线索化二叉树-算法
+53
+i
+P->D
+输出: B  C  A  E
+=== SLIDE 54 ===
+按中序线索化二叉树-算法
+54
+i
+输出: B  C  A  E   D
+1
+=== SLIDE 55 ===
+按中序线索化二叉树-算法
+2/28/2026
+55
+输出: B  C  A  E   D
+=== SLIDE 56 ===
+遍历中序线索二叉树-算法
+2/28/2026
+56
+在中序线索二叉树中找结点后继的方法：
+（1）若rt=1, 则rc域直接指向其后继
+（2）若rt=0, 则结点的后继应是其右子树的左链尾（lt=1)的结点
+在中序线索二叉树中找结点前驱的方法：
+（1）若lt=1, 则lc域直接指向其前驱
+（2）若lt=0, 则结点的前驱应是其左子树的右链尾（rt=1)的结点
+=== SLIDE 57 ===
+线索化算法实现代码
+2/28/2026
+57
+Status InorderThreading(BiTree &Thrt, BiThrTree T) {
+ //中序遍历二叉树T，并将其中序线索化，Thrt指向头结点
+    if(!(Thrt =(BiThrTree)malloc(sizeof(BiThrNode))))  exit (OVERFLOW) 
+    Thrt->LTag =Link; Thrt->Rtag = Thread;   //建头结点
+    Thrt->rchild = Thrt;                                        //右指针回指
+     if(！T)  Thrt->lchild = Thrt ;    //若二叉树空，则左指针回指
+      else {                                           //根指针退栈，访问根结点，遍历右子树
+             Thrt->lchild = T;  pre= Thrt;
+              InThreading(T, pre);                          //中序遍历进行中序线索化
+             pre->rchild = Thrt; pre->RTag = Thread; //最后一个结点线索化
+             Thrt->rchild = pre;
+       } //else
+return OK;
+} //InorderThreading
+=== SLIDE 58 ===
+线索化算法实现代码
+2/28/2026
+58
+Void  InThreading(BiThrTree p, BiThrTree &pre) {
+  if(p){ 
+    InThreading(p->lchild, pre);   //左子树线索化
+    if(!p->lchild){p->Ltag = Thread;p->lchild =pre;}             //前驱线索
+    if(!pre->rchild)  {pre->RTag = Thread;  pre->rchild =p;}   //后继线索
+    pre = p；                                                                   //保持pre指向p的前驱
+    InThreading(p->rchild, pre);                                                 //右子树线索化
+} /
+} //InThreading
+=== SLIDE 59 ===
+6.3树的存储结构
+双亲表示法
+实现:定义结构数组存放树的结点,每个结点含两个域:
+数据域:存放结点本身信息
+双亲域:指示本结点的双亲结点在数组中位置
+特点:找双亲容易，找孩子难
+孩子表示法
+多重链表:每个结点有多个指针域,分别指向其子树的根
+结点同构：结点的指针个数相等，为树的度D
+结点不同构：结点指针个数不等，为该结点的度d
+孩子链表：每个结点的孩子结点用单链表存储，再用含n个元素的结构数组指向每个孩子链表
+父子表示法
+2/28/2026
+59
+=== SLIDE 60 ===
+双亲表示法
+2/28/2026
+60
+#define MAX_TREE_SIZE 100
+typedef  struct PTNode {    //节点结构
+TElemType  data;
+int	 	     parent;    //双亲位置域
+} PTNode;
+typedef struct {	//树结构
+    PTNode nodes[MAX_TREE_SIZE];
+    int  r, n;         //根的位置和节点数
+} PTree;
+=== SLIDE 61 ===
+双亲表示法示例
+2/28/2026
+61
+0
+1
+2
+2
+3
+5
+5
+5
+1
+0号单元不用或
+存结点个数
+如何找孩子结点
+=== SLIDE 62 ===
+树的孩子表示法
+2/28/2026
+62
+typedef  struct CTNode {    //孩子节点
+int  child;
+struct CTNode	*next;
+} *ChildPtr;
+typedef struct {
+    TElemType  data;
+    ChildPtr firstchild;    //孩子链表头指针
+} CTBox;
+typedef struct {
+    CTBox nodes[MAX_TREE_SIZE];
+    int n, r;
+} CTree;
+=== SLIDE 63 ===
+孩子表示法示例
+2/28/2026
+63
+^
+^
+^
+^
+^
+如何找双亲结点
+=== SLIDE 64 ===
+带双亲的孩子链表
+2/28/2026
+64
+=== SLIDE 65 ===
+树的孩子兄弟表示法
+2/28/2026
+65
+typedef  struct CSNode
+{  
+ElemType  data;
+struct CSNode	*firstchild, *nextsibling;
+} CSNode, *CSTree;
+=== SLIDE 66 ===
+树的孩子兄弟表示法
+2/28/2026
+66
+实现：用二叉链表作树的存储结构，链表中每个结点的两个指针域分别指向其第一个孩子结点和下一个兄弟结点
+特点
+操作容易
+破坏了树的层次
+^
+^
+^
+^
+^
+^
+^
+^
+^
+^
+b
+=== SLIDE 67 ===
+树与二叉树转换
+2/28/2026
+67
+=== SLIDE 68 ===
+将树转换为二叉树的步骤
+2/28/2026
+68
+加线：在兄弟之间加一连线
+抹线：对每个结点，除了其左孩子外，去除其与其余孩子之间的关系
+旋转：以树的根结点为轴心，将整树顺时针转45°
+树转换成的二叉树其右子树一定为空
+=== SLIDE 69 ===
+将二叉树转换为树的步骤
+2/28/2026
+69
+加线：若p结点是双亲结点的左孩子，则将p的右孩子，右孩子的右孩子，……沿分支找到的所有右孩子，都与p的双亲用线连起来
+抹线：抹掉原二叉树中p与右孩子链之间的连线
+调整：将结点按层次排列，形成树结构
+=== SLIDE 70 ===
+将森林转换为二叉树的步骤
+2/28/2026
+70
+将各棵树分别转换成二叉树
+将每棵树的根结点用线相连
+以第一棵树根结点为二叉树的根，再以根结点为轴心，顺时针旋转，构成二叉树型结构
+=== SLIDE 71 ===
+将二叉树转换为森林的步骤
+2/28/2026
+71
+抹线：将二叉树中根结点与其右孩子连线，及沿右分支搜索到的所有右孩子间连线全部抹掉,使之变成孤立的二叉树
+还原：将孤立的二叉树还原成树
+=== SLIDE 72 ===
+6.4 树的遍历
+树的遍历——按一定规律走遍树的各个顶点，且使每一顶点仅被访问一次，即找一个完整而有规律的走法，以得到树中所有结点的一个线性排列
+常用方法
+先根（序）遍历：先访问树的根结点，然后依次先根遍历根的每棵子树
+后根（序）遍历：先依次后根遍历每棵子树，然后访问根结点
+按层次遍历：先访问第一层上的结点，然后依次遍历第二层，……第n层的结点
+2/28/2026
+72
+=== SLIDE 73 ===
+遍历示意
+2/28/2026
+73
+先序遍历：
+后序遍历：
+层次遍历：
+A
+B
+E
+F
+I
+G
+C
+D
+H
+J
+K
+L
+N
+O
+M
+E
+I
+F
+G
+B
+C
+J
+K
+N
+O
+L
+M
+H
+D
+A
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+=== SLIDE 74 ===
+小结
+二叉树链式存储可以建立结点间的双亲-孩子关系
+二叉树中序线索化算法实现
+树的表示法
+树与二叉树的转换
+树的遍历：先序、后序和层次遍历
+2/28/2026
+74
+=== SLIDE 75 ===
+6.5 二叉树的应用
+哈夫曼树(Huffman)——带权路径长度最短的树
+路径：从树中一个结点到另一个结点之间的分支构成这两个结点间的~
+路径长度：路径上的分支数
+树的路径长度：从树根到每一个结点的路径长度之和
+树的带权路径长度：树中所有带权结点的路径长度之和
+Huffman树——设有n个权值{w1,w2,……wn}，构造一棵有n个叶子结点的二叉树，每个叶子的权值为wi，则wpl最小的二叉树叫~
+2/28/2026
+75
+=== SLIDE 76 ===
+例
+2/28/2026
+76
+WPL=7*2+5*2+2*2+4*2=36
+WPL=7*3+5*3+2*1+4*2=46
+有4个结点，权值分别为7，5，2，4，构造有4个叶子结点的二叉树
+WPL=7*1+5*2+2*3+4*3=35
+=== SLIDE 77 ===
+Huffman算法
+构造Huffman树步骤
+根据给定的n个权值{w1,w2,……wn}，构造n棵只有根结点的二叉树，令其权值为wj
+在森林中选取两棵根结点权值最小的树作左右子树，构造一棵新的二叉树，置新二叉树根结点权值为其左右子树根结点权值之和
+在森林中删除这两棵树，同时将新得到的二叉树加入森林中
+重复上述两步，直到只含一棵树为止，这棵树即哈夫曼树
+2/28/2026
+77
+考虑左右子树的深度?
+=== SLIDE 78 ===
+例
+2/28/2026
+78
+=== SLIDE 79 ===
+实例
+2/28/2026
+79
+w={5, 29, 7, 8, 14, 23, 3, 11}
+=== SLIDE 80 ===
+Huffman树应用
+2/28/2026
+80
+最佳判定树
+=== SLIDE 81 ===
+Huffman编码
+2/28/2026
+81
+数据通信用的二进制编码
+思想：根据字符出现频率编码，使电文总长最短
+编码：根据字符出现频率构造Huffman树，然后将树中结点引向其左孩子的分支标“0”，引向其右孩子的分支标“1”；每个字符的编码即为从根到每个叶子的路径上得到的0、1序列
+例  要传输的字符集 D={C,A,S,T, ; }
+      字符出现频率 w={2,4,2,3,3}
+T :    00
+;  :    01
+A :   10
+C :   110
+S :   111
+=== SLIDE 82 ===
+Huffman解码
+2/28/2026
+82
+从Huffman树根开始，从待译码电文中逐位取码。若编码是“0”，则向左走；若编码是“1”，则向右走，一旦到达叶子结点，则译出一个字符；再重新从根出发，直到电文结束
+例  电文是{CAS;CAT;SAT;AT}
+      其编码  “11010111011101000011111000011000”
+      电文为“1101000”
+      译文只能是“CAT”
+=== SLIDE 83 ===
+Huffman算法实现
+2/28/2026
+83
+typedef  struct {  
+    unsigned int weight;
+    unsigned int parent, lchild, rchild;
+} HTNode, *HuffmanTree;         //动态分配数组存储哈夫曼树
+typedef char ** HuffmanCode  //动态分配数组存储哈夫曼编码表
+一棵有n个叶子结点的Huffman树有2n-1个结点，可以存储在一维结构数组(顺序存储结构)
+结点定义：编码路径需从叶子到根，解码路径需从根到叶子，即结点需知双亲和孩子
+=== SLIDE 84 ===
+2/28/2026
+84
+算法示意
+=== SLIDE 85 ===
+Huffman编码算法
+2/28/2026
+85
+void  HuffmanCoding(HuffmanTree &HT, HuffmanCode &HC,int *w, int n) {
+ //w存放n个字符的权值（均>0），构造赫夫曼树HT，并求出n个字符的赫夫曼树编码HC
+    if(n<= 1)  return;
+    m =2*n-1; 
+    HT= (HuffmanTree) malloc((m+1)*sizeof(HTNode)); //0号单元未用                                     for (p=HT,i=1;i<=n; ++i,++p,++w) *p = {*w,0,0,0}；
+    for(; i<=m;++i,++p) *p = {0,0,0,0};
+    for(i=n+1;i<=m; ++i){       // 建赫夫曼树
+   //在HT[1..i-1]选择parent为0且weight最小的两个结点，序号分别为s1,s2
+              Select(HT,i-1,s1,s2);
+              HT[s1].parent =i; HT[s2].parent =i; 
+              HT[i].lchild = s1 ; HT[i].rchild = s2 ; 
+              HT[i].weight = HT[s1].weight + HT[s2].weight;
+       }
+=== SLIDE 86 ===
+Huffman编码算法-续
+2/28/2026
+86
+// ---从叶子到根逆向求每个字符的赫夫曼编码---
+    HC = (HuffmanCode) malloc((n+1)*sizeof(char*)); //分配n个字符编码的头指针
+    cd =( char *) malloc(n*sizeof(char)); //分配求编码的工作空间
+    cd[n-1] = “\0”; // 编码结束符
+    for (i=1; i<=n; ++i) {  //逐个字符求赫夫曼编码
+         start = n-1;            //编码结束符位置
+         for(c=i, f = HT[i].parent; f!=0;c=f, f=HT[f].parent) //叶子到根逆向求编码
+               if( HT[f].lchild == c) cd[--start] = “0”; 
+              else cd[--start] = “1”;
+         HC[i] = (char*) malloc ((n-start)* sizeof(char)); //为第i个字符编码分配空间
+         strcpy(HC[i], & cd[start]);                                   //从cd复制编码（串）到HC
+    }
+    free(cd);                                                                   //释放工作空间
+} //HuffmanCoding
+=== SLIDE 87 ===
+二叉排序树
+2/28/2026
+87
+定义：二叉排序树或是一棵空树，或是具有下列性质
+若它的左子树不空，则左子树上所有结点的值均小于它的根结点的值
+若它的右子树不空，则右子树上所有结点的值均大于或等于它的根结点的值
+它的左、右子树也分别为二叉排序树
+二叉排序树的插入
+插入原则：若二叉排序树为空，则插入结点应为新的根结点；否则，继续在其左、右子树上查找，直至某个结点的左子树或右子树为空为止，则插入结点应为该结点的左孩子或右孩子
+二叉排序树生成：从空树出发，经过一系列的查找、插入操作之后，可生成一棵二叉排序树
+=== SLIDE 88 ===
+插入算法
+2/28/2026
+88
+例  {10， 18， 3， 8， 12， 2， 7， 3}
+10
+中序遍历二叉排序树可得到一个关键字的有序序列
+=== SLIDE 89 ===
+二叉排序树的删除
+2/28/2026
+89
+要删除二叉排序树中的p结点，分三种情况：
+p为叶子结点，只需修改p双亲f的指针
+	f->lchild=NULL              f->rchild=NULL
+p只有左子树或右子树
+p只有左子树，用p的左孩子代替p        (1)(2)
+p只有右子树，用p的右孩子代替p        (3)(4)
+p左、右子树均非空
+沿p左子树的根C的右子树分支找到S，S的右子树为空，将S的左子树成为S的双亲Q的右子树，用S取代p    (5)
+若C无右子树，用C取代p               (6)
+=== SLIDE 90 ===
+过程示例
+2/28/2026
+90
+=== SLIDE 91 ===
+过程示例
+2/28/2026
+91
+=== SLIDE 92 ===
+中序遍历：CL  C ……QL  Q  SL  S  P  PR  F
+2/28/2026
+92
+=== SLIDE 93 ===
+删除示例
+2/28/2026
+93
+=== SLIDE 94 ===
+二叉排序树算法实现
+搜索算法
+
+
+
+
+动态生成排序树时，返回插入位置
+2/28/2026
+94
+BiTree  SearchBST(BiTree T, KeyType key) {
+ //在根指针T所指二叉排序树中递归地查找某关键字等于key的数据元素，
+// 若查找成功，则返回指向该数据元素结点的指针，否则返回空指针
+    if((!T) || EQ(key,T->data.key))   return(T);                //查找结束
+    else if LT(key, T->data.key) return(SearchBST(T->lchild,key));
+                                                                                       //在左子树继续查找 
+     else return(SearchBST(T->rchild,key));              //在右子树继续查找 
+} //SearchBST
+void  SearchBST(BiTree T, KeyType key,BiTree f, BiTree &p) {
+ //在根指针T所指二叉排序树中递归地查找关键字key的插入位置，
+// 指针p指向查找路径上访问的最后一个结点，指针f指向T的双亲，其初始调用值为NULL
+if(!T) { p=f; return; }               //查找不成功
+    else if  LT(key, T->data.key) return SearchBST(T->lchild,key,T,p); //在左子树继续查找
+    else   return SearchBST(T->rchild,key,T,p); 
+} //SearchBST
+=== SLIDE 95 ===
+二叉排序树算法实现
+插入与删除算法
+2/28/2026
+95
+void  InsertBST(BiTree &T, ElemType e) {
+        SearchBST(T,e.key,NULL,p);
+        s = (BiTree) malloc(sizeof(BiTNode));
+        s->data = e; s->lchild =s->rchild = NULL;
+        if (!p) T=s;                                           //被插结点*s为新的根结点
+        else if LT(e.key, p->data.key)  p->lchild =s ; //被插结点*s为左孩子
+        else p->rchild =s;                             //被插结点*s为右孩子
+} //Insert BST
+Status  DeleteBST(BiTree &T, KeyType key) {
+ //当二叉排序树T中存在关键字等于key的数据元素时,删除该数据元素结点，并返回TRUE,否则返回FALSE
+    if(!T)  return FALSE;
+    else {                //不存在关键字等于key的数据元素
+        if (EQ (key, T->data.key))  {return Delete(T)};      //找到关键字等于key的数据元素
+        else if (LT(key, T->data.key))  return DeleteBST (T->lchild, key);
+        else return DeleteBST (T->rchild, key);
+     }
+} //DeleteBST
+=== SLIDE 96 ===
+二叉排序树算法实现
+Delete函数实现
+2/28/2026
+96
+Status  Delete(BiTree &p) {
+ //从二叉排序树中删除结点p，并重接它的左或右子树
+    if(!p->rchild) {                //右子树空则只需重接它的左子树
+       q=p; p =p->lchild; free(q);
+    }
+    else if (!p->lchild) {      //只需重接它的右子树
+        q=p; p =p->rchild; free(q);
+    }
+    else{  // 左右子树均不空
+        q=p; s = p->lchild;
+         while (s->rchild) {q = s; s = s-> rchild} //转左，然后向右到尽头
+         p->data = s->data;                                  //s指向被删结点的“前驱”
+         if (q!=p) q->rchild = s->lchild;               //重接*q的右子树
+         else q->lchild = s->lchild;                       //重接*q的左子树
+         delete s;
+    }
+    return TRUE;
+}//Delete
+=== SLIDE 97 ===
+Take-home Message
+树是一种非线性数据结构：唯一的根，可分解为子树
+二叉树的相关性质
+二叉树的遍历方法及算法
+二叉树的线索化
+树的表示方法
+赫夫曼树及编码应用
+二叉排序树的查找、删除与插入算法
+2/28/2026
+97

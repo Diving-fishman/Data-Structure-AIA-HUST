@@ -1,0 +1,295 @@
+=== SLIDE 1 ===
+数据结构与算法分析-4
+2/28/2026
+1
+人工智能与自动化学院            韩守东
+shoudonghan@hust.edu.cn      13720301586
+=== SLIDE 2 ===
+上节课回顾
+两种受限的线性结构
+ 栈：先进后出,在表尾操作
+ 队列：后进先出，队首删除，队尾插入
+基本操作
+栈：Push，Pop，GetTop
+队列：EnQueue, DeQueue
+递归
+利用栈实现子过程的逐层调用
+递归有三个条件：可终止返回，调用自身，可分解为简单的相似过程
+例子：四则运算，汉诺塔
+2/28/2026
+2
+=== SLIDE 3 ===
+4.串
+4.1串类型的定义
+4.2串的表示和实现
+4.3串的模式匹配算法
+3
+2/28/2026
+=== SLIDE 4 ===
+4.1 串的定义
+4
+串(String) ，是由零个或多个字符组成的有限序列, 也称字符串。一般记为：
+	s = ‘a1a2a3…an’
+其中s称为串名，是用单引号括起来的字符序列
+		C语言中字符串是用双引号括起来的字符序列
+ai (1≤i≤n)是字符，可以是字母、数字或其它符号
+n是串s的长度。
+零个字符的串称为空串null ->C语言NULL
+串中任意个连续的字符组成的子序列称为该串的子串。包含子串的串相应地称为主串。通常称字符在序列中的序号为该字符在串中的位置。子串在主串中的位置则以子串的第一个字符在主串中的位置来表示。
+2/28/2026
+=== SLIDE 5 ===
+串的例子
+5
+称两个串是相等的，当且仅当这两个串的值相等。也就是说，只有当两个串的长度相等，并且各个对应位置的字符都相等时才相等。
+	a = ‘WU’, 		b = ‘HAN’
+	c = ‘WUHAN’		d = ‘WU HAN’
+
+值得一提的是，串值必须用一对单引号括起来，但单引号本身不属于串，它的作用只是为了避免与变量名或数的常量混淆而己。
+2/28/2026
+=== SLIDE 6 ===
+串的操作
+2/28/2026
+6
+=== SLIDE 7 ===
+串的基本操作
+7
+最小操作子集：StrAssign、StrCompare、StrLength、Concat、SubString。基于此，可以进行子串查找定位。
+    int Index(String S, String T, int pos) {
+        if(pos > 0) {
+  		 n = StrLength(S); m = StrLength(T); i = pos;
+           while(i <= n – m + 1) {
+		    SubString(sub, S, i, m);
+              if(StrCompare(sub, T) != 0) ++i;
+ 		    else return i;
+		} //while
+	   } // if
+       return 0;
+   } //Index
+2/28/2026
+=== SLIDE 8 ===
+4.2串的表示和实现
+定长顺序存储表示
+#define MAXSTRLEN 255;
+typedef unsigned char SSTRING[MAXSTRLEN+1];
+2/28/2026
+8
+=== SLIDE 9 ===
+字符数组的连接
+9
+Status Concat(SString &T, SString S1, SString S2) {
+    if(S1[0]+S2[0] <= MAXSTRLEN) {
+       T[1..S1[0]] = S1[1..S1[0]];
+       T[S1[0]+1..S1[0]+S2[0]] = S2[1..S2[0]];
+       T[0] = S1[0] + S2[0];
+    }
+    else if(S1[0] < MAXSTRLEN) {     	//截断
+       …
+    }
+    …
+}
+2/28/2026
+=== SLIDE 10 ===
+串的堆分配存储表示
+堆分配存储表示
+Typedef struct {
+   char *ch;
+   int length;
+} Hstring;
+2/28/2026
+10
+=== SLIDE 11 ===
+连接操作
+Status Concat(Hstring &T, HString S1, HString S2) {
+    if(T.ch) free(T.ch);
+    if(!(T.ch = (char *)malloc((S1.length+S2.length)*sizeof(char)))) 
+        exit(OVERFLOW);
+	T.ch[0..S1.length-1] = S1.ch[0..S1.length-1];
+    T.length = S1.length + S2.length;
+    T.ch[S1.length..T.length-1] = S2.ch[0..S2.length-1];
+    return OK;
+}
+2/28/2026
+11
+=== SLIDE 12 ===
+串的插入操作
+2/28/2026
+12
+Status StrInsert(HString &S, int pos, HString T) {
+    if(pos<1||pos>S.length+1) return ERROR;
+    if(T.length) {
+          if(!(S.ch = (char *)realloc(S.ch, S.length+T.length)*sizeof(char))))
+           exit(OVERFLOW);
+        for(i=S.length-1; i>=pos-1; --i)
+            S.ch[i+T.length] = S.ch[i];
+        S.ch[pos-1..T.length-2] = T.ch[0..T.length-1];
+        S.length += T.length;
+    }
+    return OK;
+}
+=== SLIDE 13 ===
+串的块链存储表示
+2/28/2026
+13
+#define CHUNKSIZE 80
+typedef struct Chunk {
+    char ch[CHUNKSIZE];
+    struct Chunk *next;
+} Chunk;
+typedef struct {
+    Chunk *head, *tail;
+    int curlen;
+}LString;
+=== SLIDE 14 ===
+4.3 串的模式匹配算法
+串的模式匹配：子串的定位操作。
+子串称为模式串，主串称为目标。
+定长顺序存储结构的匹配算法
+2/28/2026
+14
+int Index(SString S, SString T, int pos) {
+    i = pos; j = 1;
+    while(i<=S[0] && j<=T[0]) {
+         if(S[i]==T[j]) {++i; ++j;}
+         else {i = i – j + 2;  j = 1;}
+    }
+    if(j>T[0]) return i-T[0];
+    else return 0;
+}
+例： 目标S:  Huazhong University
+        模式T: ver
+        匹配结果：13
+=== SLIDE 15 ===
+朴素的模式匹配(B-F算法)
+2/28/2026
+15
+第1趟    S   a b b a b a   
+	          T   a b a	
+
+		 	
+
+第2趟	   S   a b b a b a
+		   T      a b a
+第3趟    S   a b b a b a   
+	          T          a b a	
+
+		 	
+第4趟	   S   a b b a b a
+		   T             a b a
+i=3
+j=1
+最坏情况：T为m，S为n, 需要(n-m+1)*m次比较，大多m << n，故复杂度为O(n*m)
+低效原因：每趟重新比较时，目标串的检测指针要回溯
+计算复杂度：
+=== SLIDE 16 ===
+改进的模式匹配
+2/28/2026
+16
+D.E.Knuth、J.H.Morris和V.R.Pratt同时提出来的，故称为KMP算法
+核心思想：消除每趟失配后的指针回溯，即可提高模式匹配效率
+指针回溯：i=i-j+2, j=1
+指针回溯：i=3, j=1
+=== SLIDE 17 ===
+带来的新问题
+若i不回溯，j应该退到何处？
+给定模式串，用next[j]表示新的位置,如何求？
+
+
+
+next[j]与主串S无关,只与模式串T有关？为什么？
+2/28/2026
+17
+S   a b b a b d d  e k l    
+T            a b d  d k
+a b d d k               
+a b d d k           
+a b d d k        
+a b d d k        此时未知，比较a与e
+=== SLIDE 18 ===
+运用KMP算法的匹配过程
+2/28/2026
+18
+第1趟  目标   a c a b a a b a a b c a c a a b c
+             模式   a b a a b c a c
+	                   j=2  next(2) = 1，下次p1
+第2趟  目标   a c a b a a b a a b c a c a a b c
+	模式      a b a a b c a c
+		         j=1  下次p1, 目标指针进 1 
+第3趟  目标   a c a b a a b a a b c a c a a b c
+	模式	     a b a a b c a c 
+                                             j=6  next(6) = 3, 
+                                                                      下次p3
+第4趟  目标    a c a b a a b  a a b c a c a a b c
+	  模式               (a b) a a b c a c   
+=== SLIDE 19 ===
+改进原理
+2/28/2026
+19
+S          s1 … si-j si-j+1 si-j+2si-j+3 …si-1 si si+1 … sn-1
+                           ‖       ‖       ‖      ‖     
+ T	                 p1   p2   p3 …  pj-1  pj …p m   
+
+ 则有       si-j+1 si-j+2 si-j+3 … si-1 =  p1 p2 …pj-1           (1)
+
+ 按照依次回溯法：下一趟，为使模式 T 与目标 S 匹配，必须满足
+    p1 p2 …pj-1 …pm = si-j+2 si-j+3 … si-j+2+m
+
+           如果 p1 … pj-2   p2 …pj-1      	                          (2)
+
+ 则立刻可以断定
+ 	       p1 …pj-2   si-j+2 si-j+3 … si-1 下一趟必不匹配
+=== SLIDE 20 ===
+改进原理-续
+2/28/2026
+20
+同样的道理: p1 …pj-3   p3 p4 …pj-1下一趟必不匹配
+
+直到某个k, p1 …pk   pj-k pj-k …pj-1  
+       但，p1 …pk-1 == pj-k+1 pj-k+1 …pj-1
+
+故有： p1 …pk-1 == si-k+1 si-k+1 … si-1
+                                  ‖      ‖        ‖
+	
+
+
+下一趟可以直接用 pk 与 si继续比较。
+仅和模式串有关，如何确定k?
+pj-k+1   pj-k+1  …  pj-1
+p1 …pk-1 == pj-k+1   pj-k+1  …  pj-1
+=== SLIDE 21 ===
+K的确定
+2/28/2026
+21
+当第j个字符失配时，不妨令 k = next[j]表示
+它仅依赖于模式 T 本身前 j 个字符的构成，与目标无关.设模式T = p1...pm-1pm
+j | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+T | a | b | a | a | b | c | a | c
+next(j) | 0 | 1 | 1 | 2 | 2 | 3 | 1 | 2
+子串保持不变，主串下移1位
+(1)
+(2)
+(3)
+=== SLIDE 22 ===
+KMP算法实现代码
+2/28/2026
+22
+=== SLIDE 23 ===
+求next[j+1]
+递推思想：即已知next[1]=0，…，next[j]=k，
+   求next[j+1]。
+① 判断模式串的pj是否等于pk。
+② 若两者相等，有next[j+1]=k+1；
+    否则由于模式串在pk处失配，应将模式串的next[k]与pj再做比较（相当于子串右滑），即取k=next[k]，转①。
+2/28/2026
+23
+p1   p2   p3 … pj-k+1 …  pj-1  pj  pj+1 …p m
+p1    …   pk-1…   px
+pk
+=== SLIDE 24 ===
+24
+2/28/2026
+串的基本概念和基本操作算法
+
+串的简单模式匹配算法和KMP算法
+
+ KMP算法利用了模式串内在的相似性简化指针移动
+Take-home Message

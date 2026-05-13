@@ -1,0 +1,125 @@
+线性表
+作业1：已知L是无表头结点的单链表，且P结点既不是首元结点，也不是尾元结点，试从下列提供的答案中选择合适的语句序列。
+a. 在P结点后插入S结点的语句序列是__________________。
+b. 在P结点前插入S结点的语句序列是__________________。
+c. 在表首插入S结点的语句序列是__________________。
+d. 在表尾插入S结点的语句序列是__________________。
+(1) P->next=S;
+(2) P->next=P->next->next;
+(3) P->next=S->next;
+(4) S->next=P->next;
+(5) S->next=L;
+(6) S->next=NULL;
+(7) Q=P;
+(8) while(P->next!=Q) P=P->next;
+(9) while(P->next!=NULL) P=P->next;
+(10) P=Q;
+(11) P=L;
+(12) L=S;
+(13) L=P;
+解：a. (4) (1)
+		b. (7) (11) (8) (4) (1)
+		c. (5) (12)
+		d. (9) (1) (6)
+
+作业2：已知L是带表头结点的非空单链表，且P结点既不是首元结点，也不是尾元结点，试从下列提供的答案中选择合适的语句序列。
+    a. 删除P结点的直接后继结点的语句序列是____________________。
+    b. 删除P结点的直接前驱结点的语句序列是____________________。
+    c. 删除P结点的语句序列是____________________。
+    d. 删除首元结点的语句序列是____________________。
+e. 删除尾元结点的语句序列是____________________。
+(1) P=P->next;
+(2) P->next=P;
+(3) P->next=P->next->next;
+(4) P=P->next->next;
+(5) while(P!=NULL) P=P->next;
+(6) while(Q->next!=NULL) { P=Q; Q=Q->next; }
+(7) while(P->next!=Q) P=P->next;
+(8) while(P->next->next!=Q) P=P->next;
+(9) while(P->next->next!=NULL) P=P->next;
+(10) Q=P;
+(11) Q=P->next;
+(12) P=L;
+(13) L=L->next;
+(14) free(Q);
+解：a. (11) (3) (14)
+		b. (10) (12) (8) (11) (3) (14)
+		c. (10) (12) (7) (3) (14)
+		d. (12) (11) (3) (14)
+		e. (9) (11) (3) (14)
+
+作业3：已知P结点是某双向链表的中间结点，试从下列提供的答案中选择合适的语句序列。
+a. 在P结点后插入S结点的语句序列是_______________________。
+b. 在P结点前插入S结点的语句序列是_______________________。
+c. 删除P结点的直接后继结点的语句序列是_______________________。
+d. 删除P结点的直接前驱结点的语句序列是_______________________。
+e. 删除P结点的语句序列是_______________________。
+(1) P->next=P->next->next;
+(2) P->priou=P->priou->priou;
+(3) P->next=S;
+(4) P->priou=S;
+(5) S->next=P;
+(6) S->priou=P;
+(7) S->next=P->next;
+(8) S->priou=P->priou;
+(9) P->priou->next=P->next;
+(10) P->priou->next=P;
+(11) P->next->priou=P;
+(12) P->next->priou=S;
+(13) P->priou->next=S;
+(14) P->next->priou=P->priou;
+(15) Q=P->next;
+(16) Q=P->priou;
+(17) free(P);
+(18) free(Q);
+解：a. (7) (12) (6) (3)
+		b. (8) (13) (5) (4)  
+		c. (15) (1) (11) (18)
+		d. (16) (2) (10) (18)
+		e. (14) (9) (17)
+
+作业4：简述以下算法的功能。
+(1) Status A(LinkedList L) { //L是无表头结点的单链表
+			if(L && L->next) {
+				Q=L;		L=L->next;	P=L;
+				while(P->next) P=P->next;
+				P->next=Q;	Q->next=NULL;
+			}
+			return OK;
+		}
+(2) void BB(LNode *s, LNode *q) {
+			p=s;
+			while(p->next!=q) p=p->next;
+			p->next =s;
+		}
+		void AA(LNode *pa, LNode *pb) {
+			//pa和pb分别指向无表头结点单循环链表中的两个结点
+			BB(pa,pb);
+			BB(pb,pa);
+		}
+解：(1) 如果L的长度不小于2，将L的首元结点变成尾元结点。
+        (2) 将无表头结点单循环链表拆成两个无表头结点单循环链表。
+
+作业5：已知线性表中的元素以值递增有序排列，并以单链表作存储结构。试写一高效的算法，删除表中所有值大于mink且小于maxk的元素（若表中存在这样的元素），同时释放被删结点空间，并分析你的算法的时间复杂度（注意，mink和maxk是给定的两个参变量，它们的值可以和表中的元素相同，也可以不同）。
+解：
+Status ListDelete_L(LinkList L,ElemType mink,ElemType maxk)
+{
+	LinkList p,q,prev=NULL;
+	if(mink>=maxk)return ERROR;
+	p=L;
+	prev=p;
+	p=p->next;
+	while(p&&p->data<maxk){
+		if(p->data<=mink){
+			prev=p;
+			p=p->next;
+		}
+		else{
+			prev->next=p->next;
+			q=p;
+			p=p->next;
+			free(q);
+		}
+	}
+	return OK;
+}

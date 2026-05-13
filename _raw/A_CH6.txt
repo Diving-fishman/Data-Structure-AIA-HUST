@@ -1,0 +1,65 @@
+树
+作业1：请分别画出对应的二叉树。
+假设一棵二叉树的先序序列为EBADCFHGIKJ和中序序列为ABCDEFGHIJK。
+假设一棵二叉树的中序序列为DCBGEAHFIJK和后序序列为DCEGBFHKJIA。
+假设一棵二叉树的层序序列为ABCDEFGHIJ和中序序列为DBGEHJACIF。
+解：
+
+
+作业2：试利用栈的基本操作写出先序遍历的非递归形式的算法。
+解：
+// 先序遍历的非递归算法
+Status POTraverse(BiTree& T,Status (*Visit)(TElemType e))
+{
+	BiTree p;
+	Stack s;
+	InitStack(s);
+	p=T;
+	while(p||!StackEmpty(s)){
+		if(p){	
+			// 如果根指针不空，访问根结点，
+			// 右指针域压栈，继续遍历左子树
+			if(!Visit(p->data)) return ERROR;
+			Push(s,p->rchild);
+			p=p->lchild;
+		} // 根指针已空，本子树已遍历完毕，
+		  // 退栈返回上一层，继续遍历未曾访问的结点
+		else Pop(s,p);
+	}
+	return OK;
+}
+
+作业3：请分别编写递归算法完成对应任务。
+在二叉树中求位于先序序列中第k个位置的结点的值。
+计算二叉树中叶子结点的数目。
+解：
+(1)
+// 求位于先序序列中第k个位置的结点的值，
+// e中存放结点的返回值，i为计数器
+Status PONodeK(TElemType& e,int& i,int k,BiTree& T)
+{
+	if(T){
+		i++;
+		if(i==k) e=T->data;
+		else{
+			PONodeK(e,i,k,T->lchild);
+			PONodeK(e,i,k,T->rchild);
+		}
+	}
+	return OK;
+}
+(2)
+// 求二叉树中叶子结点的数目
+Status POLeafNodeNum(int& i,BiTree& T)
+{
+	if(T){
+		if(!T->lchild && !T->rchild) i++;
+		POLeafNodeNum(i,T->lchild);
+		POLeafNodeNum(i,T->rchild);
+	}
+	return OK;
+}
+
+作业4：判断下列线索二叉链表的遍历类型，画出该线索二叉树的形态，并给出对应的遍历序列。
+解：
+为先序线索二叉链表

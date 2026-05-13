@@ -1,0 +1,13 @@
+数组和广义表
+作业1：设计一个算法，将数组An中的元素A[0]至A[n-1]循环右移k位，并要求只用一个元素大小的附加存储，元素移动或交换次数为O(n)。
+
+作业2：求下列广义表操作的结果：
+(1) GetHead【(p, h, w)】;
+(2) GetTail【(b, k, p, h)】;
+(3) GetHead【((a, b), (c, d))】;
+(4) GetTail【((a, b), (c, d))】;
+(5) GetHead【GetTail【((a, b), (c, d))】】;
+(6) GetTail【GetHead【((a, b), (c, d))】】;
+(7) GetHead【GetTail【GetHead【((a, b), (c, d))】】】;
+(8) GetTail【GetHead【GetTail【((a, b), (c, d))】】】.
+注意：【】是函数的符号。
